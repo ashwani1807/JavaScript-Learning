@@ -1,0 +1,200 @@
+# Step 6 – Concept Check
+## JavaScript: Functions, Hoisting and Temporal Dead Zone (TDZ)
+
+### Q1. What is the difference between a Function Declaration and a Function Expression?
+
+**Function Declaration:**
+A function declaration defines a function using the `function` keyword and a function name. It can be called before its definition because JavaScript hoists the entire function declaration.
+
+Example:
+```javascript
+add(10, 20);
+
+function add(a, b) {
+    return a + b;
+}
+```
+
+**Function Expression:**
+A function expression stores a function inside a variable. It cannot be called before the variable is initialized.
+
+Example:
+```javascript
+const add = function(a, b) {
+    return a + b;
+};
+
+console.log(add(10, 20));
+```
+
+The main difference is that function declarations can be called before their definition, whereas function expressions must be initialized before they are used.
+
+---
+
+### Q2. Why can a Function Declaration be called before its definition?
+
+JavaScript uses a mechanism called **Hoisting**.
+
+During the creation phase, JavaScript processes function declarations and makes them available before executing the code.
+
+Example:
+```javascript
+greet();
+
+function greet() {
+    console.log("Hello!");
+}
+```
+
+**Output:**
+```text
+Hello!
+```
+
+This works because the complete function declaration is hoisted to the top of its scope.
+
+---
+
+### Q3. Are Function Expressions hoisted? Explain.
+
+Function expressions are not hoisted as callable functions.
+
+However, the variable used to store the function is subject to hoisting.
+
+For example:
+```javascript
+console.log(add);
+
+const add = function(a, b) {
+    return a + b;
+};
+```
+
+**Output:**
+```text
+ReferenceError
+```
+
+This happens because `add` is declared using `const`. Its binding exists but remains uninitialized until the declaration is executed.
+
+Therefore, accessing it before initialization causes a ReferenceError.
+
+---
+
+### Q4. How does hoisting differ for var, let and const?
+
+| Feature | var | let | const |
+|---|---|---|---|
+| Redeclaration in same scope | Allowed | Not allowed | Not allowed |
+| Reassignment | Allowed | Allowed | Not allowed |
+| Hoisting | Yes | Yes | Yes |
+| Initialized automatically | Yes, with undefined | No | No |
+| Temporal Dead Zone | No | Yes | Yes |
+
+**Explanation:**
+
+- `var`: It is hoisted and initialized with `undefined`.
+- `let`: It is hoisted but cannot be accessed before initialization.
+- `const`: It behaves like `let` during hoisting, but it must be initialized when declared and cannot be reassigned.
+
+---
+
+### Q5. What is the Temporal Dead Zone (TDZ)?
+
+The Temporal Dead Zone is the period between entering a scope and initializing a variable declared with `let` or `const`.
+
+During this period, the variable cannot be accessed.
+
+Example:
+```javascript
+console.log(x);
+let x = 10;
+```
+
+**Output:**
+```text
+ReferenceError: Cannot access 'x' before initialization
+```
+
+The error occurs because `x` is accessed before its initialization.
+
+---
+
+### Q6. Why does accessing a var variable before initialization return undefined, while accessing a let or const variable throws an error?
+
+The reason is how JavaScript handles these variables during hoisting.
+
+**Example using var:**
+```javascript
+console.log(a);
+var a = 50;
+```
+
+**Output:**
+```text
+undefined
+```
+
+The `var` declaration is hoisted and initialized with `undefined`. Its assignment happens later.
+
+**Example using let:**
+```javascript
+console.log(b);
+let b = 50;
+```
+
+**Output:**
+```text
+ReferenceError: Cannot access 'b' before initialization
+```
+
+The `let` variable remains in the Temporal Dead Zone until its initialization.
+
+The same rule applies to `const`.
+
+---
+
+### Q7. What is the difference between ReferenceError and TypeError?
+
+**ReferenceError:**
+
+A ReferenceError occurs when JavaScript tries to access a variable that does not exist or is accessed before initialization.
+
+Example:
+```javascript
+console.log(x);
+let x = 10;
+```
+
+**Output:**
+```text
+ReferenceError
+```
+
+**TypeError:**
+
+A TypeError occurs when an operation is performed on a value that does not support that operation.
+
+Example:
+```javascript
+let num = 10;
+num();
+```
+
+**Output:**
+```text
+TypeError: num is not a function
+```
+
+**Main Difference:**
+
+- ReferenceError: The variable cannot be accessed or resolved.
+- TypeError: The value exists, but the operation performed on it is invalid.
+
+---
+
+## Conclusion
+
+Through this practical challenge, I learned about function declarations, function expressions, variable declarations, hoisting and the Temporal Dead Zone.
+
+I also understood how `var`, `let` and `const` behave differently and why JavaScript produces different errors when variables or functions are accessed before initialization.
